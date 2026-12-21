@@ -2,7 +2,9 @@
 
 [Open Yalda](https://codehaks.github.io/Yalda/) to set an intention privately, open the Divan, and read a complete Hafez ghazal. To draw again, return to the closed book and open it when you’re ready.
 
-![Yalda Telegram cover showing an illuminated Divan and pomegranates in a snowy Iranian mountain village](assets/yalda-telegram-cover.png)
+[![Yalda Telegram cover showing an illuminated Divan and pomegranates in a snowy Iranian mountain village](https://codehaks.github.io/Yalda/yalda-cover-preview.jpg)](https://codehaks.github.io/Yalda/yalda-cover-preview.jpg)
+
+[Open cover preview](https://codehaks.github.io/Yalda/yalda-cover-preview.jpg) · [Full-size Telegram cover](assets/yalda-telegram-cover.png)
 
 ## Run offline
 
