@@ -7,9 +7,13 @@
   <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAABUFBMVEUAAADQAD3QAD7PAD3RADXPADzQAD/QAD3QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD3QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD3QAD7QAD7QAD7QAD3QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7PAD3QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD3QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7PAD3QAD7QAD7QAD7QAD7QAD3QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7QAD7////f04VeAAAAbnRSTlMAAAAAAAAAAgMND0A4UoE/AW+73ODtzRkh1sEKpdcaAx6w+YtCHDGX+vfakSkBWNhLSunjRiPO1CsJoKkL9PZRnKYEE8/Z6C888kX47zIkyxAKup9t/vtcG8wYTepZAlrk8HMF/U9et+t2fo5yFQWMN+0AAAABYktHRG9VCGGBAAAAB3RJTUUH4gwTAC4NZbJwyAAAASVJREFUOMtjYKA/YGTnYGLGLsXExMnFzcPLx49TgYCgkLCIqJg4LgWMTBKSeXl5UtKMuK2XASqQlWPCJS+voAhUoKSsosqBRQ2TgJq6sEYeCGhqaeswoSth0tUTyUMAfQMWVBWMTIZGecjA2ATFDGYmU7M8VGBugayCydIqDx1Y2zAhWWBgi6HAzh5hBJOuQx4mcHRCKHB2waLAFRFiTDpuWBSIuiMUeNhiUeDJg1Dg5Y1FgY8vAROMTREK/IyxKPAPQCgIDMKiIJidCRFQIaEY8mHhTKyIoI7wx1AQGYUcF0zRMeiejGVCTnpMcfEJKPKJScmoSZNJwCNIAy6dEpnqhJ6kGJkC0tIzUsDxaJYpx4YlabOyBbqHZ2Ur53jlMuJM+WQAAFrkpfjW1YFwAAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDE4LTEyLTE5VDAwOjQ2OjEzKzAxOjAwcA3/RgAAACV0RVh0ZGF0ZTptb2RpZnkAMjAxOC0xMi0xOVQwMDo0NjoxMyswMTowMAFQR/oAAABXelRYdFJhdyBwcm9maWxlIHR5cGUgaXB0YwAAeJzj8gwIcVYoKMpPy8xJ5VIAAyMLLmMLEyMTS5MUAxMgRIA0w2QDI7NUIMvY1MjEzMQcxAfLgEigSi4A6hcRdPJCNZUAAAAASUVORK5CYII=">
   <style>
     :root {
-      color-scheme: light;
-      background: #f5e8eb;
-      color: #421c2a;
+      color-scheme: dark;
+      --ink: #fbecd5;
+      --muted: #d3b9b4;
+      --gold: #efc987;
+      --line: #60414b;
+      background: #100d18;
+      color: var(--ink);
       font: 100% Tahoma, Arial, sans-serif;
     }
     * { box-sizing: border-box; }
@@ -20,39 +24,79 @@
       margin: 0;
       padding: clamp(1rem, 5vw, 3rem);
       place-items: center;
+      background:
+        radial-gradient(ellipse at 50% 12%, #432135 0, transparent 56%),
+        radial-gradient(circle at 13% 17%, #ecca9566 0 1px, transparent 2px),
+        radial-gradient(circle at 86% 22%, #ecca9570 0 1px, transparent 2px),
+        radial-gradient(circle at 23% 77%, #ecca9555 0 1px, transparent 2px),
+        radial-gradient(circle at 78% 82%, #ecca9580 0 1px, transparent 2px),
+        #100d18;
     }
     main {
       width: min(100%, 42rem);
       padding: clamp(1.5rem, 6vw, 3rem);
-      background: #fffdf8;
-      border: 1px solid #ebc2ce;
+      background: linear-gradient(165deg, #261823, #1a131f 82%);
+      border: 1px solid var(--line);
       border-radius: 1.75rem;
-      box-shadow: 0 1rem 3rem #21151c12;
+      box-shadow: 0 1.5rem 5rem #08060cb3, inset 0 1px #ecca951f;
       text-align: center;
     }
-    header img { display: block; margin-inline: auto; }
+    header img {
+      display: block;
+      width: 5rem;
+      height: auto;
+      margin-inline: auto;
+      filter: brightness(0) saturate(100%) invert(83%) sepia(32%) saturate(640%) hue-rotate(335deg);
+    }
     h1 { margin: .8rem 0 1.4rem; font-size: clamp(1.75rem, 6vw, 2.5rem); }
-    .invitation { margin: 1.5rem auto; }
+    .invitation { margin: 2rem auto 1.5rem; }
     .book {
       display: block;
       position: relative;
-      width: 4.5rem;
-      height: 5.25rem;
-      margin: 0 auto 1.15rem;
-      border: 1px solid #dfbe91;
-      border-block-end: .42rem solid #dfbe91;
+      width: 6rem;
+      height: 7.35rem;
+      margin: 0 auto 1.4rem;
+      border: 1px solid #c29662;
+      border-block-end: .42rem solid #c29662;
       border-radius: .55rem;
       background: repeating-linear-gradient(#fff4d9 0 3px, #eed8b0 3px 4px);
-      box-shadow: .2rem .35rem 0 #f1e2ca;
-      perspective: 18rem;
+      box-shadow: 0 .85rem 2rem #100813b3;
+      perspective: 24rem;
+      isolation: isolate;
+    }
+    .book::before,
+    .book::after {
+      content: '';
+      position: absolute;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .book::before {
+      inset: -2rem;
+      background: radial-gradient(ellipse, #ffeab5f0 0, #ffc76e65 35%, transparent 69%);
+    }
+    .book::after {
+      inset: 14% 46% auto auto;
+      width: .22rem;
+      height: .22rem;
+      border-radius: 50%;
+      background: #ffefd0;
+      box-shadow:
+        -1.6rem -.9rem 0 #ecbd70, 1.9rem -.6rem 0 #ffefd0,
+        -.7rem -2.05rem 0 #f8d898, 1rem -1.4rem 0 #f8d898,
+        -2.25rem -.1rem 0 #ecbd70, 2.4rem -1.75rem 0 #ecbd70;
+      filter: drop-shadow(0 0 .25rem #ffc76e);
+      z-index: 3;
     }
     .book-cover {
       position: absolute;
       inset: -1px;
-      border: 1px solid #751830;
-      border-inline-start: .33rem solid #751830;
+      z-index: 2;
+      border: 1px solid #ab6571;
+      border-inline-start: .33rem solid #542232;
       border-radius: .55rem;
-      background: #962545;
+      background: linear-gradient(145deg, #8b3a4e, #491b32);
+      box-shadow: inset 0 0 1rem #2d10128c;
       transform-origin: right center;
     }
     .book-cover::before {
@@ -72,11 +116,11 @@
       border: 1px solid #e8c99e;
       transform: rotate(45deg);
     }
-    .invitation p { margin: 0; color: #70505a; }
+    .invitation p { margin: 0; color: var(--muted); }
     .reading header img { display: none; }
     .reading h1 {
       margin: 0;
-      color: #70505a;
+      color: var(--muted);
       font-size: clamp(1rem, 3vw, 1.2rem);
     }
     .fortune {
@@ -89,20 +133,30 @@
     .fortune:not(:empty) {
       margin-block: 1.4rem;
       padding: 1rem 0;
-      border-block: 1px solid #ebc2ce;
+      border-block: 1px solid var(--line);
     }
     .fortune p { margin: .32em 0; }
-    .fortune:focus-visible { outline: 2px solid #962545; outline-offset: 4px; }
+    .fortune:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
     @media (prefers-reduced-motion: no-preference) {
-      .opening .book-cover { animation: open-book .24s ease-in-out both; }
-      .fortune p { animation: fade-in .16s ease-out both; }
-      .fortune.first-reveal p { animation-name: reveal-line; }
-      .fortune.first-reveal p + p { animation-delay: .08s; }
+      .opening .book-cover { animation: open-book 1.65s both; }
+      .opening .book::before { animation: page-glow 1.65s ease-out both; }
+      .opening .book::after { animation: rising-sparks 1.65s ease-out both; }
+      .fortune p { animation: reveal-line .46s ease-out both; }
+      .fortune p + p { animation-delay: .2s; }
       @keyframes open-book {
-        to { transform: rotateY(100deg); }
+        0% { transform: rotateY(0); animation-timing-function: ease-in; }
+        30% { transform: rotateY(22deg); animation-timing-function: ease-out; }
+        76%, 100% { transform: rotateY(158deg); }
       }
-      @keyframes fade-in {
-        from { opacity: 0; }
+      @keyframes page-glow {
+        0%, 15% { opacity: 0; transform: scale(.65); }
+        68% { opacity: 1; }
+        100% { opacity: .48; transform: scale(1.16); }
+      }
+      @keyframes rising-sparks {
+        0%, 25% { opacity: 0; transform: translateY(.5rem) scale(.5); }
+        64% { opacity: 1; }
+        100% { opacity: 0; transform: translateY(-2rem) scale(1.15); }
       }
       @keyframes reveal-line {
         from { opacity: 0; transform: translateY(.35rem); }
@@ -118,9 +172,9 @@
     button {
       min-height: 2.75rem;
       padding: .55rem 1.1rem;
-      border: 1px solid #962545;
+      border: 1px solid #a87b69;
       border-radius: .8rem;
-      color: #962545;
+      color: var(--gold);
       background: transparent;
       font: inherit;
       cursor: pointer;
@@ -128,10 +182,10 @@
     button[hidden] { display: none; }
     button:disabled { cursor: default; }
     button[aria-disabled="true"] { cursor: wait; }
-    button:focus-visible, a:focus-visible { outline: 2px solid #962545; outline-offset: 4px; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
     .draw, .copy {
-      color: white;
-      background: #962545;
+      color: #251417;
+      background: var(--gold);
     }
     .draw {
       display: inline-grid;
@@ -139,22 +193,22 @@
       place-items: center;
       gap: .55rem;
     }
-    .draw:hover, .copy:hover { background: #751830; }
+    .draw:hover, .copy:hover { background: #ffdfa7; }
     .draw img { object-fit: contain; }
     .reading .draw {
-      color: #962545;
+      color: var(--gold);
       background: transparent;
     }
-    .reading .draw:hover { background: #f5e8eb; }
+    .reading .draw:hover { background: #422638; }
     .reading .draw img { display: none; }
     .copy-status {
       margin: 0;
-      color: #70505a;
+      color: var(--muted);
       font-size: .9rem;
     }
     .reading .copy-status { margin-top: .55rem; min-height: 1.45em; }
     footer { margin-top: 1.75rem; font-size: .875rem; }
-    a { color: #962545; text-underline-offset: .2em; }
+    a { color: var(--muted); text-underline-offset: .2em; }
   </style>
 </head>
 <body>
@@ -4390,17 +4444,20 @@
 
     draw.addEventListener('click', async () => {
       if (openingBook) return;
-      const firstDraw = previousIndex === -1;
-      if (firstDraw) {
-        openingBook = true;
-        draw.setAttribute('aria-disabled', 'true');
-        card.classList.add('opening');
-        const animations = bookCover.getAnimations?.() ?? [];
-        await Promise.allSettled(animations.map(animation => animation.finished));
-        openingBook = false;
-        draw.removeAttribute('aria-disabled');
-        card.classList.remove('opening');
-      }
+      const focusedControl = document.activeElement;
+      openingBook = true;
+      copyRequest += 1;
+      copyStatus.textContent = '';
+      copy.hidden = true;
+      verse.replaceChildren();
+      invitation.hidden = false;
+      draw.setAttribute('aria-disabled', 'true');
+      drawLabel.textContent = 'در حال گشودن دیوان…';
+      card.classList.remove('reading');
+      card.classList.add('opening');
+      const animations = bookCover.getAnimations?.() ?? [];
+      await Promise.allSettled(animations.map(animation => animation.finished));
+
       const hasPrevious = previousIndex >= 0 && poems.length > 1;
       let index = Math.floor(Math.random() * (poems.length - Number(hasPrevious)));
       if (hasPrevious && index >= previousIndex) index += 1;
@@ -4411,17 +4468,14 @@
         line.textContent = text;
         return line;
       });
-      verse.classList.toggle('first-reveal', firstDraw);
       verse.replaceChildren(...lines);
-      copyRequest += 1;
-      copyStatus.textContent = '';
-      if (firstDraw) {
-        card.classList.add('reading');
-        invitation.hidden = true;
-        drawLabel.textContent = 'فال دوباره';
-        copy.hidden = false;
-        verse.focus();
-      }
+      card.classList.replace('opening', 'reading');
+      invitation.hidden = true;
+      drawLabel.textContent = 'فال دوباره';
+      draw.removeAttribute('aria-disabled');
+      copy.hidden = false;
+      openingBook = false;
+      if (document.activeElement === focusedControl) verse.focus();
     });
 
     copy.addEventListener('click', async () => {
