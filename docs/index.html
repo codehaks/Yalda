@@ -39,21 +39,30 @@
       width: 4.5rem;
       height: 5.25rem;
       margin: 0 auto 1.15rem;
-      border: 1px solid #751830;
-      border-inline-end: .38rem solid #751830;
+      border: 1px solid #dfbe91;
       border-block-end: .42rem solid #dfbe91;
       border-radius: .55rem;
-      background: #962545;
+      background: repeating-linear-gradient(#fff4d9 0 3px, #eed8b0 3px 4px);
       box-shadow: .2rem .35rem 0 #f1e2ca;
+      perspective: 18rem;
     }
-    .book::before {
+    .book-cover {
+      position: absolute;
+      inset: -1px;
+      border: 1px solid #751830;
+      border-inline-start: .33rem solid #751830;
+      border-radius: .55rem;
+      background: #962545;
+      transform-origin: right center;
+    }
+    .book-cover::before {
       content: '';
       position: absolute;
       inset: .48rem;
       border: 1px solid #e8c99e;
       border-radius: .25rem;
     }
-    .book::after {
+    .book-cover::after {
       content: '';
       position: absolute;
       inset: 0;
@@ -85,8 +94,17 @@
     .fortune p { margin: .32em 0; }
     .fortune:focus-visible { outline: 2px solid #962545; outline-offset: 4px; }
     @media (prefers-reduced-motion: no-preference) {
-      .fortune p { animation: reveal .24s ease-out both; }
-      @keyframes reveal {
+      .opening .book-cover { animation: open-book .24s ease-in-out both; }
+      .fortune p { animation: fade-in .16s ease-out both; }
+      .fortune.first-reveal p { animation-name: reveal-line; }
+      .fortune.first-reveal p + p { animation-delay: .08s; }
+      @keyframes open-book {
+        to { transform: rotateY(100deg); }
+      }
+      @keyframes fade-in {
+        from { opacity: 0; }
+      }
+      @keyframes reveal-line {
         from { opacity: 0; transform: translateY(.35rem); }
       }
     }
@@ -109,6 +127,7 @@
     }
     button[hidden] { display: none; }
     button:disabled { cursor: default; }
+    button[aria-disabled="true"] { cursor: wait; }
     button:focus-visible, a:focus-visible { outline: 2px solid #962545; outline-offset: 4px; }
     .draw, .copy {
       color: white;
@@ -145,7 +164,7 @@
       <h1>فال حافظ شب یلدا</h1>
     </header>
     <div id="invitation" class="invitation">
-      <span class="book" aria-hidden="true"></span>
+      <span class="book" aria-hidden="true"><span id="book-cover" class="book-cover"></span></span>
       <p>نیت کنید و فال بگیرید.</p>
     </div>
     <blockquote id="verse" class="fortune" aria-live="polite" aria-atomic="true" tabindex="-1"></blockquote>
@@ -4359,6 +4378,7 @@
     const poems = JSON.parse(document.getElementById('poems').textContent);
     const card = document.getElementById('card');
     const invitation = document.getElementById('invitation');
+    const bookCover = document.getElementById('book-cover');
     const draw = document.getElementById('draw');
     const drawLabel = draw.querySelector('span');
     const copy = document.getElementById('copy');
@@ -4366,9 +4386,21 @@
     const verse = document.getElementById('verse');
     let previousIndex = -1;
     let copyRequest = 0;
+    let openingBook = false;
 
-    draw.addEventListener('click', () => {
+    draw.addEventListener('click', async () => {
+      if (openingBook) return;
       const firstDraw = previousIndex === -1;
+      if (firstDraw) {
+        openingBook = true;
+        draw.setAttribute('aria-disabled', 'true');
+        card.classList.add('opening');
+        const animations = bookCover.getAnimations?.() ?? [];
+        await Promise.allSettled(animations.map(animation => animation.finished));
+        openingBook = false;
+        draw.removeAttribute('aria-disabled');
+        card.classList.remove('opening');
+      }
       const hasPrevious = previousIndex >= 0 && poems.length > 1;
       let index = Math.floor(Math.random() * (poems.length - Number(hasPrevious)));
       if (hasPrevious && index >= previousIndex) index += 1;
@@ -4379,6 +4411,7 @@
         line.textContent = text;
         return line;
       });
+      verse.classList.toggle('first-reveal', firstDraw);
       verse.replaceChildren(...lines);
       copyRequest += 1;
       copyStatus.textContent = '';
