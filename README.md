@@ -1,7 +1,15 @@
-# Yalda
+# Yalda · فال حافظ شب یلدا
 
-[Open فال حافظ شب یلدا](https://codehaks.github.io/Yalda/) to set an intention privately and draw a full Hafez ghazal.
+[Open Yalda](https://codehaks.github.io/Yalda/) to set an intention privately, open the Divan, and read a complete Hafez ghazal. To draw again, return to the closed book and open it when you’re ready.
 
-For offline use, [download the HTML file](https://github.com/codehaks/Yalda/raw/refs/heads/static-pages/docs/index.html) and open it in your browser. The file includes the poems, artwork, and JavaScript.
+![Yalda Telegram cover showing an illuminated Divan and pomegranates in a snowy Iranian mountain village](assets/yalda-telegram-cover.png)
+
+## Run offline
+
+Open [the standalone HTML file](docs/index.html) on GitHub, choose **Download raw file**, and open the saved file in your browser. The poems, Persian typeface, artwork, and animations are bundled in the page.
+
+The book and night sky animations respect your device’s reduced-motion setting.
+
+## Poetry source
 
 The ghazals use Yalda’s bundled text. The [Ganjoor Divan](https://ganjoor.net/hafez/ghazal/) was used to check the verse counts and order and to restore the opening couplet of [ghazal 99](https://ganjoor.net/hafez/ghazal/sh99).
