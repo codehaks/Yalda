@@ -66,7 +66,43 @@
       background-position: .8rem 1rem;
       opacity: .6;
     }
+    .moon {
+      position: absolute;
+      top: clamp(1.3rem, 7vh, 4.5rem);
+      left: clamp(1.5rem, 12vw, 11rem);
+      width: clamp(2.4rem, 6vw, 4rem);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      box-shadow: inset -.42rem -.1rem #ffe6af;
+      filter: drop-shadow(0 0 .85rem #ffd78b65);
+      opacity: .86;
+      transform: rotate(22deg);
+    }
+    .clouds {
+      position: absolute;
+      left: -20%;
+      top: 24%;
+      width: min(105vw, 58rem);
+      height: clamp(4rem, 21vw, 13rem);
+      background:
+        radial-gradient(ellipse at 30% 56%, #56638372 0, transparent 47%),
+        radial-gradient(ellipse at 53% 37%, #65547080 0, transparent 44%),
+        radial-gradient(ellipse at 66% 65%, #525f8073 0, transparent 54%);
+      filter: blur(.8rem);
+      opacity: .55;
+    }
+    .clouds-distant {
+      left: auto;
+      right: -24%;
+      top: 73%;
+      width: min(115vw, 65rem);
+      opacity: .38;
+    }
     .meteor {
+      --travel-x: -9rem;
+      --travel-y: 4.4rem;
+      --flight-duration: 14s;
+      --flight-delay: -2s;
       position: absolute;
       top: 8%;
       right: 12%;
@@ -75,6 +111,25 @@
       border-radius: 50%;
       background: linear-gradient(90deg, #fff4dc, #d6dfff80 27%, transparent);
       opacity: 0;
+    }
+    .meteor-west {
+      --travel-x: -6rem;
+      --travel-y: 3rem;
+      --flight-duration: 19s;
+      --flight-delay: -.5s;
+      top: 17%;
+      right: auto;
+      left: 24%;
+      width: 3.75rem;
+    }
+    .meteor-low {
+      --travel-x: -6rem;
+      --travel-y: 3rem;
+      --flight-duration: 23s;
+      --flight-delay: 3s;
+      top: 73%;
+      right: 7%;
+      width: 4rem;
     }
     main {
       position: relative;
@@ -188,7 +243,9 @@
     @media (prefers-reduced-motion: no-preference) {
       .stars { animation: star-drift 54s ease-in-out infinite alternate; }
       .stars-twinkle { animation: star-twinkle 7s ease-in-out infinite alternate; }
-      .meteor { animation: meteor-pass 22s linear -4s infinite; }
+      .clouds { animation: cloud-drift 42s ease-in-out infinite alternate; }
+      .clouds-distant { animation-direction: alternate-reverse; animation-duration: 57s; }
+      .meteor { animation: meteor-pass var(--flight-duration) linear var(--flight-delay) infinite; }
       @keyframes star-drift {
         to { transform: translate(1.1rem, -.9rem); }
       }
@@ -196,10 +253,13 @@
         from { opacity: .36; transform: translate(0, 0); }
         to { opacity: .83; transform: translate(-.5rem, .45rem); }
       }
+      @keyframes cloud-drift {
+        to { transform: translateX(14vw); }
+      }
       @keyframes meteor-pass {
         0%, 23% { transform: translate(0, 0) rotate(-26deg); opacity: 0; }
         24% { opacity: .82; }
-        29%, 100% { transform: translate(-9rem, 4.4rem) rotate(-26deg); opacity: 0; }
+        29%, 100% { transform: translate(var(--travel-x), var(--travel-y)) rotate(-26deg); opacity: 0; }
       }
       .opening .book-cover { animation: open-book 1.65s both; }
       .opening .book::before { animation: page-glow 1.65s ease-out both; }
@@ -279,7 +339,12 @@
   <div class="sky" aria-hidden="true">
     <span class="stars"></span>
     <span class="stars stars-twinkle"></span>
+    <span class="moon"></span>
+    <span class="clouds"></span>
+    <span class="clouds clouds-distant"></span>
     <span class="meteor"></span>
+    <span class="meteor meteor-west"></span>
+    <span class="meteor meteor-low"></span>
   </div>
   <main id="card">
     <header>
@@ -812,6 +877,7 @@
     const bookCover = document.getElementById('book-cover');
     const draw = document.getElementById('draw');
     const drawLabel = draw.querySelector('span');
+    const closedBookLabel = drawLabel.textContent;
     const copy = document.getElementById('copy');
     const copyStatus = document.getElementById('copy-status');
     const ghazal = document.getElementById('ghazal');
@@ -835,16 +901,23 @@
 
     draw.addEventListener('click', async () => {
       if (openingBook) return;
+      if (!ghazal.hidden) {
+        copyRequest += 1;
+        copyStatus.textContent = '';
+        copy.hidden = true;
+        ghazal.hidden = true;
+        ghazalTitle.textContent = '';
+        verse.replaceChildren();
+        invitation.hidden = false;
+        card.classList.remove('reading');
+        drawLabel.textContent = closedBookLabel;
+        draw.focus();
+        return;
+      }
       const focusedControl = document.activeElement;
       openingBook = true;
-      copyRequest += 1;
-      copyStatus.textContent = '';
-      copy.hidden = true;
-      ghazal.hidden = true;
-      invitation.hidden = false;
       draw.setAttribute('aria-disabled', 'true');
       drawLabel.textContent = 'در حال گشودن دیوان…';
-      card.classList.remove('reading');
       card.classList.add('opening');
       const animations = bookCover.getAnimations?.() ?? [];
       await Promise.allSettled(animations.map(animation => animation.finished));
